@@ -15,6 +15,9 @@ public class BookService {
     private final BookRepository bookRepository;
 
     public BookResponse saveBook(BookRequest bookRequest) {
+        if(bookRepository.existsByIsbn(bookRequest.isbn())){
+            throw new RuntimeException("El libro ya se encuentra registrado");
+        }
         Book book=BookRequest.getBook(bookRequest);
         Book savedBook=bookRepository.save(book);
         return BookResponse.fromEntity(savedBook);
