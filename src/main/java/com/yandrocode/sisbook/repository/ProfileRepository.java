@@ -11,4 +11,5 @@ import java.util.Optional;
 public interface ProfileRepository extends JpaRepository<@NonNull Profile,@NonNull Long> {
     Optional<Profile> findByEmail(String email);
     Boolean existsByEmail(String email);
+    Optional<Profile> findProfileById(@NonNull Long id);
 }
