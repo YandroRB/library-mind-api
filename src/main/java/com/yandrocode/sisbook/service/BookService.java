@@ -4,10 +4,12 @@ import com.yandrocode.sisbook.dto.request.BookRequest;
 import com.yandrocode.sisbook.dto.response.BookResponse;
 import com.yandrocode.sisbook.model.Book;
 import com.yandrocode.sisbook.repository.BookRepository;
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -26,6 +28,16 @@ public class BookService {
     public List<BookResponse> findAllBooks() {
         List<Book> books=bookRepository.findAll();
         return BookResponse.fromEntity(books);
+    }
+
+    public Book restarEjemplares(@NonNull Long id){
+        Book libro=bookRepository.getBooksById(id)
+                .orElseThrow(()->new RuntimeException("Libro no encontrado"));
+        if(libro.getCantidadEjemplares()<1){
+            throw new RuntimeException("No hay existencias disponibles");
+        }
+        libro.setCantidadEjemplares(libro.getCantidadEjemplares()-1);
+        return bookRepository.save(libro);
     }
 
 }
