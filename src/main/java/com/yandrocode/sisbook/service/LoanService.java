@@ -2,6 +2,7 @@ package com.yandrocode.sisbook.service;
 
 import com.yandrocode.sisbook.dto.request.LoanRequest;
 import com.yandrocode.sisbook.dto.response.LoanResponse;
+import com.yandrocode.sisbook.enums.EstadoPrestamo;
 import com.yandrocode.sisbook.model.Book;
 import com.yandrocode.sisbook.model.Loan;
 import com.yandrocode.sisbook.model.Profile;
@@ -31,6 +32,20 @@ public class LoanService {
         prestar.setProfile(perfil);
         prestar.setFechaPrestamo(LocalDate.now());
         Loan saved=loanRepository.save(prestar);
+        return LoanResponse.fromEntity(saved);
+    }
+
+    @Transactional
+    public LoanResponse devolverLibro(Long loanId){
+        Loan prestamo=loanRepository.findById(loanId)
+                .orElseThrow(()->new RuntimeException("Préstamo no encontrado"));
+        if(prestamo.getEstadoPrestamo()==EstadoPrestamo.DEVUELTO){
+            throw new RuntimeException("El libro ya ha sido devuelto");
+        }
+        bookService.agregarEjemplares(prestamo.getBook().getId());
+        prestamo.setEstadoPrestamo(EstadoPrestamo.DEVUELTO);
+        prestamo.setFechaDevolucion(LocalDate.now());
+        Loan saved=loanRepository.save(prestamo);
         return LoanResponse.fromEntity(saved);
     }
 }

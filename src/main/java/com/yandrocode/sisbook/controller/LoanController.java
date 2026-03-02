@@ -19,4 +19,9 @@ public class LoanController {
         LoanResponse response=loanService.prestarLibro(bookId,profileId);
         return ResponseEntity.ok(response);
     }
+    @PutMapping("/{loanId}")
+    public ResponseEntity<LoanResponse> devolverLibro(@PathVariable Long loanId) {
+        LoanResponse response=loanService.devolverLibro(loanId);
+        return ResponseEntity.ok(response);
+    }
 }

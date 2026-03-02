@@ -39,5 +39,11 @@ public class BookService {
         libro.setCantidadEjemplares(libro.getCantidadEjemplares()-1);
         return bookRepository.save(libro);
     }
+    public Book agregarEjemplares(Long id){
+        Book libro= bookRepository.getBooksById(id)
+                .orElseThrow(()->new RuntimeException("Libro no encontrado"));
+        libro.setCantidadEjemplares(libro.getCantidadEjemplares()+1);
+        return bookRepository.save(libro);
+    }
 
 }
