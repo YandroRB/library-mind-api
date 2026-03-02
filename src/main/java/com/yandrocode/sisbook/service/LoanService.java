@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -47,5 +48,10 @@ public class LoanService {
         prestamo.setFechaDevolucion(LocalDate.now());
         Loan saved=loanRepository.save(prestamo);
         return LoanResponse.fromEntity(saved);
+    }
+
+    public List<LoanResponse> listarPrestamosUsuario(Long profileId,EstadoPrestamo estadoPrestamo){
+        List<Loan> prestamosActivos=loanRepository.findLoanByProfileIdAndEstadoPrestamo(profileId,estadoPrestamo);
+        return LoanResponse.fromEntity(prestamosActivos);
     }
 }

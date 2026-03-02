@@ -4,6 +4,7 @@ import com.yandrocode.sisbook.enums.EstadoPrestamo;
 import com.yandrocode.sisbook.model.Loan;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public record LoanResponse(
         Long id,
@@ -22,5 +23,8 @@ public record LoanResponse(
                 loan.getFechaDevolucion(),
                 loan.getEstadoPrestamo()
         );
+    }
+    public static List<LoanResponse> fromEntity(List<Loan> loans) {
+        return loans.stream().map(LoanResponse::fromEntity).toList();
     }
 }
