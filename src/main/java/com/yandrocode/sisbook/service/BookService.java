@@ -2,6 +2,7 @@ package com.yandrocode.sisbook.service;
 
 import com.yandrocode.sisbook.dto.request.BookRequest;
 import com.yandrocode.sisbook.dto.response.BookResponse;
+import com.yandrocode.sisbook.exceptios.ResourceNotFoundException;
 import com.yandrocode.sisbook.model.Book;
 import com.yandrocode.sisbook.repository.BookRepository;
 import lombok.NonNull;
@@ -32,7 +33,7 @@ public class BookService {
 
     public Book restarEjemplares(@NonNull Long id){
         Book libro=bookRepository.getBooksById(id)
-                .orElseThrow(()->new RuntimeException("Libro no encontrado"));
+                .orElseThrow(()->new ResourceNotFoundException("Libro no encontrado"));
         if(libro.getCantidadEjemplares()<1){
             throw new RuntimeException("No hay existencias disponibles");
         }
@@ -41,7 +42,7 @@ public class BookService {
     }
     public Book agregarEjemplares(Long id){
         Book libro= bookRepository.getBooksById(id)
-                .orElseThrow(()->new RuntimeException("Libro no encontrado"));
+                .orElseThrow(()->new ResourceNotFoundException("Libro no encontrado"));
         libro.setCantidadEjemplares(libro.getCantidadEjemplares()+1);
         return bookRepository.save(libro);
     }
