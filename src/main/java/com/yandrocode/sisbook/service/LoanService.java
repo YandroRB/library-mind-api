@@ -3,6 +3,7 @@ package com.yandrocode.sisbook.service;
 import com.yandrocode.sisbook.dto.request.LoanRequest;
 import com.yandrocode.sisbook.dto.response.LoanResponse;
 import com.yandrocode.sisbook.enums.EstadoPrestamo;
+import com.yandrocode.sisbook.exceptios.ResourceNotFoundException;
 import com.yandrocode.sisbook.model.Book;
 import com.yandrocode.sisbook.model.Loan;
 import com.yandrocode.sisbook.model.Profile;
@@ -39,7 +40,7 @@ public class LoanService {
     @Transactional
     public LoanResponse devolverLibro(Long loanId){
         Loan prestamo=loanRepository.findById(loanId)
-                .orElseThrow(()->new RuntimeException("Préstamo no encontrado"));
+                .orElseThrow(()->new ResourceNotFoundException("Préstamo no encontrado"));
         if(prestamo.getEstadoPrestamo()==EstadoPrestamo.DEVUELTO){
             throw new RuntimeException("El libro ya ha sido devuelto");
         }
