@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/loan")
+@RequestMapping("/api/loans")
 @ApiOkResponse(responseType = LoanResponse.class)
 @RequiredArgsConstructor
 public class LoanController {
@@ -33,7 +33,7 @@ public class LoanController {
     @Operation(summary = "Devuelve un libro a traves del ID del préstamo")
     @ApiNotFoundResponse
     @ApiAlreadyExistsResponse
-    @PutMapping("/{loanId}")
+    @PutMapping("/{loanId}/return")
     public ResponseEntity<LoanResponse> devolverLibro(@PathVariable Long loanId) {
         LoanResponse response=loanService.devolverLibro(loanId);
         return ResponseEntity.ok(response);
@@ -41,7 +41,7 @@ public class LoanController {
 
     @Operation(summary = "Lista los prestamos a traves del ID de un usuario y el estado del préstamo")
     @ApiNotFoundResponse
-    @GetMapping("/{profileId}")
+    @GetMapping("/user/{profileId}")
     public List<LoanResponse> listarPrestamos(
             @PathVariable Long profileId,
             @RequestParam EstadoPrestamo estadoPrestamo) {
