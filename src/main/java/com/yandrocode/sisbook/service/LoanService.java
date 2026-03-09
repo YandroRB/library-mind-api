@@ -1,6 +1,6 @@
 package com.yandrocode.sisbook.service;
 
-import com.yandrocode.sisbook.dto.request.LoanRequest;
+
 import com.yandrocode.sisbook.dto.response.LoanResponse;
 import com.yandrocode.sisbook.enums.EstadoPrestamo;
 import com.yandrocode.sisbook.exceptios.ResourceAlreadyExistsException;
@@ -8,7 +8,6 @@ import com.yandrocode.sisbook.exceptios.ResourceNotFoundException;
 import com.yandrocode.sisbook.model.Book;
 import com.yandrocode.sisbook.model.Loan;
 import com.yandrocode.sisbook.model.Profile;
-import com.yandrocode.sisbook.repository.BookRepository;
 import com.yandrocode.sisbook.repository.LoanRepository;
 import com.yandrocode.sisbook.repository.ProfileRepository;
 import jakarta.transaction.Transactional;

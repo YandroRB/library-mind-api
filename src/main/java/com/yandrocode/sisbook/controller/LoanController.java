@@ -4,6 +4,7 @@ package com.yandrocode.sisbook.controller;
 import com.yandrocode.sisbook.annotations.ApiAlreadyExistsResponse;
 import com.yandrocode.sisbook.annotations.ApiNotFoundResponse;
 import com.yandrocode.sisbook.annotations.ApiOkResponse;
+import com.yandrocode.sisbook.annotations.ApiUnavailableResponse;
 import com.yandrocode.sisbook.dto.response.LoanResponse;
 import com.yandrocode.sisbook.enums.EstadoPrestamo;
 import com.yandrocode.sisbook.service.LoanService;
@@ -23,6 +24,7 @@ public class LoanController {
 
     @Operation(summary = "Prestar un libro a un usuario a traves del ID del libro y el ID del Usuario")
     @ApiNotFoundResponse
+    @ApiUnavailableResponse
     @PostMapping("/{bookId}/{profileId}")
     public ResponseEntity<LoanResponse> prestarLibro
             (@PathVariable Long bookId,@PathVariable Long profileId) {
