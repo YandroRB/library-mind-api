@@ -2,7 +2,9 @@ package com.yandrocode.sisbook.service;
 
 import com.yandrocode.sisbook.dto.request.BookRequest;
 import com.yandrocode.sisbook.dto.response.BookResponse;
+import com.yandrocode.sisbook.exceptios.ResourceAlreadyExistsException;
 import com.yandrocode.sisbook.exceptios.ResourceNotFoundException;
+import com.yandrocode.sisbook.exceptios.ResourceUnavailableException;
 import com.yandrocode.sisbook.model.Book;
 import com.yandrocode.sisbook.repository.BookRepository;
 import lombok.NonNull;
@@ -19,7 +21,7 @@ public class BookService {
 
     public BookResponse saveBook(BookRequest bookRequest) {
         if(bookRepository.existsByIsbn(bookRequest.isbn())){
-            throw new RuntimeException("El libro ya se encuentra registrado");
+            throw new ResourceAlreadyExistsException("El libro ya se encuentra registrado");
         }
         Book book=BookRequest.getBook(bookRequest);
         Book savedBook=bookRepository.save(book);
@@ -35,7 +37,7 @@ public class BookService {
         Book libro=bookRepository.getBooksById(id)
                 .orElseThrow(()->new ResourceNotFoundException("Libro no encontrado"));
         if(libro.getCantidadEjemplares()<1){
-            throw new RuntimeException("No hay existencias disponibles");
+            throw new ResourceUnavailableException("No hay existencias disponibles");
         }
         libro.setCantidadEjemplares(libro.getCantidadEjemplares()-1);
         return bookRepository.save(libro);

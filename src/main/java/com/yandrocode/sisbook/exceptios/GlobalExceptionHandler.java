@@ -19,5 +19,22 @@ public class GlobalExceptionHandler {
        );
         return new ResponseEntity<>(body, HttpStatus.NOT_FOUND);
     }
-
+    @ExceptionHandler(ResourceAlreadyExistsException.class)
+    public ResponseEntity<ErrorDetails> handleResourceAlreadyExists(ResourceAlreadyExistsException ex) {
+        ErrorDetails body = new ErrorDetails(
+                LocalDateTime.now(),
+                ex.getMessage(),
+                HttpStatus.CONFLICT.value()
+        );
+        return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+    }
+    @ExceptionHandler(ResourceUnavailableException.class)
+    public ResponseEntity<ErrorDetails> handleResourceUnavailable(ResourceUnavailableException ex) {
+        ErrorDetails body = new ErrorDetails(
+                LocalDateTime.now(),
+                ex.getMessage(),
+                HttpStatus.UNPROCESSABLE_CONTENT.value()
+        );
+        return new ResponseEntity<>(body, HttpStatus.UNPROCESSABLE_CONTENT);
+    }
 }

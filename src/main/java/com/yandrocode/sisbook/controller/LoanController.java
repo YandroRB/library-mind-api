@@ -1,6 +1,7 @@
 package com.yandrocode.sisbook.controller;
 
 
+import com.yandrocode.sisbook.annotations.ApiAlreadyExistsResponse;
 import com.yandrocode.sisbook.annotations.ApiNotFoundResponse;
 import com.yandrocode.sisbook.annotations.ApiOkResponse;
 import com.yandrocode.sisbook.dto.response.LoanResponse;
@@ -31,6 +32,7 @@ public class LoanController {
 
     @Operation(summary = "Devuelve un libro a traves del ID del préstamo")
     @ApiNotFoundResponse
+    @ApiAlreadyExistsResponse
     @PutMapping("/{loanId}")
     public ResponseEntity<LoanResponse> devolverLibro(@PathVariable Long loanId) {
         LoanResponse response=loanService.devolverLibro(loanId);
