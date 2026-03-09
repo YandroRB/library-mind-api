@@ -35,7 +35,7 @@ Una API REST robusta desarrollada con **Java y Spring Boot** para la gestión au
 
 2. Clonar el repositorio:
    ```bash
-   git clone [https://github.com/TU_USUARIO/library-mind-api.git](https://github.com/TU_USUARIO/library-mind-api.git)
+   git clone [https://github.com/YandroRB/library-mind-api.git](https://github.com/TU_USUARIO/library-mind-api.git)
    ```
 3. Entrar a la carpeta del proyecto:
    ```Bash
